@@ -1,0 +1,46 @@
+# Render Blueprint — deploys INKG Portfolio as a Node web service.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Secrets (sync: false) are entered in the Render dashboard on first deploy;
+# they are never stored in this file.
+
+services:
+  - type: web
+    name: inkg-portfolio
+    runtime: node
+    plan: starter # "free" also works; upgrade for no cold starts + Shell access
+    region: oregon # change to the region closest to your MongoDB Atlas cluster
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      # Auth.js secret — Render generates a strong value for you.
+      - key: AUTH_SECRET
+        generateValue: true
+      # Required on non-Vercel hosts so callback URLs resolve behind the proxy.
+      - key: AUTH_TRUST_HOST
+        value: "true"
+      # Set to your service's public URL, e.g. https://inkg-portfolio.onrender.com
+      - key: AUTH_URL
+        sync: false
+      # MongoDB Atlas connection string.
+      - key: MONGODB_URI
+        sync: false
+      # First admin (used only by the seed script).
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        sync: false
+      # Cloudinary — optional; leave unset to disable uploads (URL fallback).
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false

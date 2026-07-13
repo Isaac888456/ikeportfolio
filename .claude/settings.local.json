@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Recurse src | Where-Object {!$_.PSIsContainer} | ForEach-Object { $_.FullName.Replace\\(\"$PWD\\\\src\\\\\", \"\"\\) })",
+      "PowerShell(npx tsc --noEmit)"
+    ]
+  }
+}

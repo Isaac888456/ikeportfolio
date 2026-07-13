@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+   INKG Portfolio — "Ink & Signal" theme tokens
+   Values are HSL channels consumed by tailwind.config.ts (hsl(var(--token))).
+   -------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    --background: 210 30% 99%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Signal teal */
+    --primary: 174 84% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 30% 96%;
+    --muted-foreground: 215 16% 42%;
+
+    --accent: 174 60% 94%;
+    --accent-foreground: 174 84% 24%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 22% 88%;
+    --input: 214 22% 88%;
+    --ring: 174 84% 30%;
+
+    --radius: 0.6rem;
+  }
+
+  .dark {
+    --background: 220 35% 7%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 40% 10%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 40% 10%;
+    --popover-foreground: 210 20% 98%;
+
+    /* Brighter signal teal for dark surfaces */
+    --primary: 172 66% 50%;
+    --primary-foreground: 220 40% 8%;
+
+    --secondary: 220 30% 14%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 220 30% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 220 30% 16%;
+    --accent-foreground: 172 66% 60%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 16%;
+    --input: 220 30% 18%;
+    --ring: 172 66% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Subtle grid texture that reinforces the "engineered" feel. */
+  .bg-grid {
+    background-image: linear-gradient(
+        to right,
+        hsl(var(--border) / 0.5) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
